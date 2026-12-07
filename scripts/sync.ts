@@ -7,7 +7,7 @@ import { dirname, join, relative, resolve } from "node:path"
 const repo = resolve(import.meta.dirname, "..")
 // shadcn CLI version, and output directory → components.json style. Base UI styles only.
 const upstream = {
-  cli: "shadcn@4.23.0",
+  cli: "shadcn@4.24.1",
   styles: { vega: "base-vega" } as Record<string, string>,
   components: { iconLibrary: "lucide", rtl: true, menuColor: "default", menuAccent: "subtle" },
 }

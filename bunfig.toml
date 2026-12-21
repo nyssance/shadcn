@@ -16,6 +16,7 @@ options = { tabWidth = 4 }
 typeAware = true
 typeCheck = true
 ignorePatterns = [
+    "packages/shadcn/src/**",
     "**/node_modules/**",
     "**/dist/**",
     "**/build/**",

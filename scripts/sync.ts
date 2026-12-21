@@ -9,7 +9,7 @@ const repo = resolve(import.meta.dirname, "..")
 const upstream = {
   cli: "shadcn@4.24.1",
   styles: { vega: "base-vega" } as Record<string, string>,
-  components: { iconLibrary: "lucide", rtl: true, menuColor: "default", menuAccent: "subtle" },
+  components: { iconLibrary: "lucide", rtl: true, menuColor: "default", menuAccent: "subtle" }
 }
 
 function run(cwd: string, command: string[], attempts = 1): void {
@@ -46,8 +46,7 @@ for (const [style, registryStyle] of Object.entries(upstream.styles)) {
       JSON.stringify({
         name: "registry",
         private: true,
-        type: "module",
-        packageManager: "bun@1.4.4"
+        type: "module"
       })
     )
     writeFileSync(

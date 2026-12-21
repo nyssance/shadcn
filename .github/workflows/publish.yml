@@ -22,8 +22,6 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -33,7 +31,6 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: bun -e 'if (process.env.RELEASE_TAG !== `v${(await Bun.file("packages/shadcn/package.json").json()).version}`) process.exit(1)'
-      - run: bun run typecheck
       - run: bun run build
       - run: bun run test
       - run: npm publish --access public --provenance

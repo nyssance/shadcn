@@ -1,9 +1,18 @@
 import { expect, test } from "bun:test"
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join, relative, resolve } from "node:path"
 
-import { build, normalizePath } from "vite"
+import { build, normalizePath, type UserConfig } from "vite"
 
 import { shadcn } from "../packages/shadcn/dist/vite.js"
 
@@ -74,8 +83,10 @@ test("the dependency scan sees the package specifier the dev server resolves", a
     mkdirSync(join(app, "node_modules/@nyssance"), { recursive: true })
     symlinkSync(pkg, join(app, "node_modules/@nyssance/shadcn"), "junction")
     const plugin = shadcn({ style: "vega", src: join(app, "src") })
-    const config = (plugin.config as () => { optimizeDeps: { rolldownOptions: { plugins: { resolveId: Function }[] } } })()
-    const [scan] = config.optimizeDeps.rolldownOptions.plugins
+    const { optimizeDeps } = (plugin.config as () => UserConfig)()
+    const [scan] = optimizeDeps!.rolldownOptions!.plugins as {
+      resolveId: (this: unknown, id: string, importer?: string, options?: object) => unknown
+    }[]
     const requests: string[] = []
     const context = {
       resolve: async (id: string) => {

@@ -13,11 +13,11 @@
   },
   "devDependencies": {
     "@nyssance/shadcn": "workspace:*",
-    "@types/bun": "^1.4.5",
+    "@nyssance/tsconfig": "^0.1.2",
+    "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

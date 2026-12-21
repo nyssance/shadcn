@@ -1,0 +1,30 @@
+[fmt]
+printWidth = 120
+semi = false
+trailingComma = "none"
+sortImports = true
+# Upstream snapshots, written by scripts/sync.ts and checked byte for byte.
+ignorePatterns = ["packages/shadcn/src/**"]
+
+[fmt.sortTailwindcss]
+
+[[fmt.overrides]]
+files = ["*.toml"]
+options = { tabWidth = 4 }
+
+[lint]
+typeAware = true
+typeCheck = true
+ignorePatterns = [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/target/**",
+    "**/coverage/**",
+    "Vendor/**",
+    "vendor/**",
+    "**/src-tauri/gen/**"
+]
+
+[run]
+bun = true

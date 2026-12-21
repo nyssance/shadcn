@@ -1,0 +1,10 @@
+{
+  "extends": "@nyssance/tsconfig",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./packages/shadcn/src/vega/*"]
+    }
+  }
+}
